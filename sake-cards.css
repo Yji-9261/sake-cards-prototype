@@ -1,0 +1,239 @@
+:root {
+  color-scheme: light;
+  font: 16px system-ui, sans-serif;
+  color: #252d28;
+  background: #f4f1e8;
+}
+
+* { box-sizing: border-box; }
+body {
+  --gutter: clamp(12px, 4vw, 20px);
+  --gutter-left: max(var(--gutter), env(safe-area-inset-left));
+  --gutter-right: max(var(--gutter), env(safe-area-inset-right));
+  margin: 0;
+}
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 18px var(--gutter-right) calc(32px + env(safe-area-inset-bottom)) var(--gutter-left);
+}
+
+.masthead {
+  background: #203d34;
+  color: #fffaf0;
+  padding: calc(22px + env(safe-area-inset-top)) var(--gutter-right) 18px var(--gutter-left);
+}
+
+.masthead-inner { max-width: 728px; margin: auto; }
+.masthead-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.user-name {
+  margin-inline-start: auto;
+  color: white;
+  font-size: clamp(1.125rem, 4.5vw, 1.4rem);
+  font-weight: 750;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.stores { margin: 0; font-size: .78rem; color: #d7e4d9; }
+h1 { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: clamp(2rem, 7vw, 3rem); margin: 8px 0 18px; }
+.collection { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .85rem; }
+.collection strong { font-size: 1.15rem; }
+progress { display: block; width: 100%; height: 8px; margin-top: 8px; accent-color: #e5bb6a; }
+progress::-webkit-progress-bar { background: #4b6154; border-radius: 999px; }
+progress::-webkit-progress-value { background: #e5bb6a; border-radius: 999px; }
+progress::-moz-progress-bar { background: #e5bb6a; border-radius: 999px; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; }
+h2 { margin: 0; font-size: 1rem; }
+.control-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 10px;
+  border: 1px solid #c9c8b9;
+  border-radius: 999px;
+  background: #fffdf8;
+  color: #263c31;
+  cursor: pointer;
+  font-size: .8rem;
+}
+
+.control-input:checked + .control { background: #203d34; color: white; border-color: #203d34; }
+.control-input:focus-visible + .control, a:focus-visible { outline: 3px solid #936411; outline-offset: 2px; }
+.sizes, .filters { margin: 0; padding: 0; border: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.filters { margin: 10px 0 16px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2.5vw, 12px); align-items: start; }
+.card {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #ddd8c8;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: inherit;
+  text-decoration: none;
+}
+.card:hover .name { text-decoration: underline; text-underline-offset: .2em; }
+.image-frame { display: block; position: relative; }
+.bottle {
+  display: block;
+  aspect-ratio: 1;
+  background: #e8e0d2 url("./assets/sake-card-samples.jpg") var(--x) var(--y) / 300% 200% no-repeat;
+}
+
+.untried .bottle { filter: grayscale(1) brightness(.7); }
+.ended.untried .bottle { filter: grayscale(1) brightness(.5); }
+.untried-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 3px 6px;
+  border: 1px solid #fffdf8;
+  border-radius: 4px;
+  background: #272b27;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.ended-badge {
+  position: absolute;
+  top: 50%;
+  inset-inline: 5%;
+  transform: translateY(-50%);
+  padding: 5px 8px;
+  border: 1px solid #fffdf8;
+  border-radius: 6px;
+  background: #30261f;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+.card-text { display: grid; gap: 4px; padding: 9px 10px 11px; overflow-wrap: anywhere; }
+.number, .subtitle { font-size: .72rem; color: #525d53; }
+.name { font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 1.02rem; line-height: 1.35; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; font-size: .69rem; }
+.tag { border-radius: 4px; padding: 3px 5px; background: #eee8db; color: #393b30; }
+.tag.selling { background: #dcebdc; color: #234e32; }
+.tag.drink-count { background: #f3e4bc; color: #543d14; font-weight: 700; white-space: nowrap; }
+.card-detail { font-size: .92rem; line-height: 1.65; overflow-wrap: anywhere; }
+.card-detail p { margin: 0 0 8px; }
+.card-detail p:last-child { margin-bottom: 0; }
+.sales-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+}
+.sales-status .tag {
+  padding: 3px 8px;
+  font-size: .8rem;
+  font-weight: 650;
+}
+.sales-status .sold-out { background: #ece2d8; color: #573b2a; }
+.personal-record {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #e2decf;
+  border-radius: 8px;
+  background: #f7f4eb;
+}
+.personal-record h3 { margin: 0 0 4px; font-size: 1rem; }
+.personal-record dl { margin: 0; font-size: .88rem; }
+.personal-record dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding-block: 7px;
+}
+.personal-record dl > div + div { border-top: 1px solid #e2decf; }
+.personal-record dt { color: #525d53; }
+.personal-record dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+.prototype-note { margin: 16px 0 0; color: #525d53; font-size: .75rem; }
+
+.gallery:has(#size-medium:checked) .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gallery:has(#size-small:checked) .cards { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.gallery:has(#size-medium:checked) .card-text,
+.gallery:has(#size-small:checked) .card-text { padding: 7px 6px; }
+.gallery:has(#size-medium:checked) .name,
+.gallery:has(#size-small:checked) .name { font-size: .8rem; }
+.gallery:has(#size-small:checked) .tags:not(:has(.drink-count)),
+.gallery:has(#size-small:checked) .tag:not(.drink-count),
+.gallery:has(#size-medium:checked) .subtitle,
+.gallery:has(#size-small:checked) .subtitle,
+.gallery:has(#size-medium:checked) .number { display: none; }
+.gallery:has(#size-small:checked) .ended-badge {
+  padding: 4px 2px;
+  font-size: clamp(.625rem, 3vw, .75rem);
+}
+.gallery:has(#size-small:checked) .untried-badge {
+  top: 4px;
+  left: 4px;
+  padding-inline: 4px;
+}
+.gallery:has(#filter-serving:checked) .card:not(.serving),
+.gallery:has(#filter-map:checked) .card:not(.map),
+.gallery:has(#filter-inamina:checked) .card:not(.inamina),
+.gallery:has(#filter-ended:checked) .card:not(.ended),
+.gallery:has(#filter-tried:checked) .card:not(.tried),
+.gallery:has(#filter-untried:checked) .card:not(.untried),
+.gallery:has(#filter-arrivals:checked) .card:not(.new-stock) { display: none; }
+
+.detail-header { padding-block: calc(8px + env(safe-area-inset-top)) 14px; }
+.detail-header h1 { margin: 4px 0 0; font-size: clamp(1.5rem, 5vw, 2rem); }
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: inherit;
+  text-underline-offset: .2em;
+}
+.back-link:focus-visible { outline-color: #e5bb6a; }
+.sake-detail { display: none; }
+.sake-detail:target {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid #ddd8c8;
+  border-radius: 12px;
+  background: #fffdf8;
+  scroll-margin-top: calc(110px + env(safe-area-inset-top));
+}
+.detail-photo { min-width: 0; background: #e8e0d2; }
+.detail-photo .image-frame { max-width: 360px; margin-inline: auto; }
+.detail-copy { padding: 16px; }
+.detail-copy h2 {
+  margin: 0 0 12px;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 1.55rem;
+}
+.restock-request {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 8px 12px;
+  border: 1px solid #c9c8b9;
+  border-radius: 8px;
+  background: #e8ebe3;
+  color: #454f44;
+  font: inherit;
+  font-weight: 700;
+}
+.detail-main:has(.sake-detail:target) .detail-empty { display: none; }
+@media (min-width: 640px) {
+  .sake-detail:target { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .detail-copy { padding: 22px; }
+}
